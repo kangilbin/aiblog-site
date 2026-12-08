@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>경력 · 강일빈</title>
+<meta name="description" content="강일빈의 업무 경험과 개인 프로젝트 상세. JexFramework, 서브원 몰, 세모장부, Auto-Trader.">
+<meta property="og:title" content="경력 · 강일빈">
+<meta property="og:description" content="강일빈의 업무 경험과 개인 프로젝트 상세. JexFramework, 서브원 몰, 세모장부, Auto-Trader.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://930207.xyz/career/">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/content.css">
+</head>
+<body class="">
+<header class="site-header"><div class="wrap">
+  <a class="site-brand" href="/">강일빈 <small>930207.xyz</small></a>
+  <nav class="site-nav"><a href="/#projects">프로젝트</a><a href="/career/" aria-current="page">경력</a><a href="https://github.com/kangilbin">GitHub</a><a href="https://cocococo.tistory.com/">블로그</a></nav>
+</div></header>
+
+<main class="wrap narrow">
+<section style="border-top:0;padding-top:48px">
+  <p class="eyebrow">Career</p>
+  <h1 style="font-size:clamp(1.8rem,4vw,2.4rem);margin:8px 0 14px">업무 경험</h1>
+  <p class="muted">총 경력 <b class="num" data-career="2021-05..2023-01, 2023-05..2023-11, 2023-11..">5년 5개월</b></p>
+</section>
+
+<section>
+  <h2 class="co"><span class="logo"><img src="/assets/logos/webcash.jpg" alt="웹케시 로고" loading="lazy"></span>JexFramework (웹 기반 통합 개발 프레임워크)</h2>
+  <p class="muted num" style="margin:6px 0 14px">웹케시 · 대리 · 2023.11 ~ 재직중 (<span data-career="2023-11..">3년 2개월</span>)</p>
+  <p>UI 기반의 통합 개발 환경을 지원하는 프레임워크로, 코딩 없이 구조 생성, 데이터 매핑, 화면 구성, 배치 등록, 실행 모니터링 등 주요 개발 과정을 자동화하고 표준화합니다.</p>
+  <p class="muted" style="margin-top:10px">사용 기술: Java 8 · Java 17 · Spring Boot 3.x · DerbyDB · JSP · JavaScript · jQuery · Jenkins · Docker</p>
+  <h3 style="margin-top:22px">기여</h3>
+  <ul class="points">
+    <li><b>Java 17 · Spring Boot 3.x 마이그레이션.</b> 테스트 자동화가 없어 배포 후 장애가 잦던 레거시를 Spring DI 구조로 리팩토링하고, JUnit5·MockMvc 기반 단위/통합 테스트를 도입했습니다. Jenkins CI/CD로 테스트를 자동화해 배포 전 결함 사전 발견율을 높이고 장애 건수를 줄였습니다.</li>
+    <li><b>다중 파일 커밋 처리 속도 최적화.</b> 엑셀 기반 다중 커밋에서 요청마다 템플릿 파일을 만들고 단건 커밋하던 구조의 중복 요청과 디스크 I/O 문제를 찾아, 템플릿 캐싱과 SVN 배치 커밋 API 기반 일괄 커밋으로 바꿔 평균 처리 시간을 2.4분에서 30.77ms로 줄였습니다. (<a href="https://cocococo.tistory.com/">기술 블로그</a>)</li>
+    <li><b>컨테이너 이미지화와 인프라 확장성.</b> 온프레미스 중심이던 솔루션을 Docker 이미지로 구성하고 의존성 정리, 환경 변수 외부화를 수행해 Kubernetes·클라우드 등 다양한 고객사 환경에 배포하기 쉽게 했습니다.</li>
+    <li><b>형상관리 체계 구축.</b> 프레임워크와 SCM(SVN, Git) 시스템을 연동하고, 프레임워크 유지보수와 고객사 운영 환경 구성·기술 지원을 담당했습니다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="co"><span class="logo"><img src="/assets/logos/ibiz.jpg" alt="아이비즈 소프트웨어 로고" loading="lazy"></span>서브원 몰 (B2B 전자상거래 플랫폼)</h2>
+  <p class="muted num" style="margin:6px 0 14px">아이비즈 소프트웨어 · 대리 · 2023.05 ~ 2023.11 (<span data-career="2023-05..2023-11">7개월</span>)</p>
+  <p>기업 고객이 사무용품, 산업재, 안전용품, 전산장비 등을 온라인으로 주문하는 기업용 자재·소모품 구매 플랫폼입니다.</p>
+  <p class="muted" style="margin-top:10px">사용 기술: Java 8 · Spring Framework 4.x · MySQL · Nexacro</p>
+  <h3 style="margin-top:22px">기여</h3>
+  <ul class="points">
+    <li>상품 검수·승인 프로세스 백오피스 개발. DB 트리거와 프로시저로 상품 상태 변경과 이력을 자동 기록해 이력 관리의 일관성을 확보했습니다.</li>
+    <li>상품 등록 → 검수 대기 → 관리자 검토 → 승인/반려/수정 요청 → 판매 가능으로 이어지는 전체 승인 프로세스와 백엔드 로직을 설계·구현했습니다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="co"><span class="logo"><img src="/assets/logos/roumit.png" alt="로움 아이티 로고" loading="lazy"></span>세모장부 (소상공인 플랫폼)</h2>
+  <p class="muted num" style="margin:6px 0 14px">로움 아이티 (웹케시 계열사) · 주임 · 2021.05 ~ 2023.01 (<span data-career="2021-05..2023-01">1년 9개월</span>)</p>
+  <p>소상공인과 자영업자를 위한 모바일 세무·회계 플랫폼. 장부 작성과 세금 신고를 간편하게 하고, 카드매출·배달앱·입출금 내역을 자동 수집·분석하며 세무사와 연계해 부가세·종합소득세 신고까지 원스톱으로 처리합니다.</p>
+  <p class="muted" style="margin-top:10px">사용 기술: Java 8 · JSP · jQuery · JavaScript · PostgreSQL</p>
+  <h3 style="margin-top:22px">기여</h3>
+  <ul class="points">
+    <li><b>금융 데이터 정합성 개선을 위한 외부 파트너 협업.</b> 유료 전환 시점에 이탈률이 높은 원인이 금융 데이터 전달 경로(은행 → 여신금융협회 → 쿠콘 → 세모장부)의 단계별 시점 차이로 인한 정합성·최신성 저하임을 파악했습니다. 쿠콘과 협의해 하루 1회 자동 스크래핑의 한계를 넘는 수동 스크래핑 API를 도입하고 필요한 시점에 최신 데이터를 수집하도록 설계해 <b>전환율을 약 30% 높였습니다.</b></li>
+    <li><b>대규모 쿼리 최적화.</b> 약 10억 건의 거래 데이터를 월별·연도별로 조회할 때의 무분별한 조인과 서브쿼리를 개선했습니다. 월별 집계 테이블과 배치로 사전 계산하고, 커버링 인덱스를 적용해 조회 시간을 15초 이상에서 1초 이내로 줄였습니다 (약 15배).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>사이드 프로젝트</h2>
+  <ul class="points">
+    <li><a href="/autoswing/"><b>오토스윙</b></a> · 2025.02 ~ 현재 · FastAPI, MySQL(MariaDB), React Native, Expo, Docker, Redis. 한국투자증권 API 연동 자동 매매, 기술적 분석 알고리즘, 5분 단위 스케줄러, 개인 서버 Docker 인프라 구축·배포. <a href="https://github.com/kangilbin/AutoTrader">Backend</a> · <a href="https://github.com/kangilbin/AutotradeMobile">Frontend</a></li>
+    <li><a href="/examstudy/"><b>정보처리기사 실기 프리패스 : 기출 &amp; 암기 무한반복</b></a> · Google Play 출시 · React Native, Expo, TypeScript.</li>
+    <li><a href="/aiblog/"><b>AI 블로그 - 3분 컷 후기 포스팅</b></a> · Google Play 출시 · Gemini API, Google OAuth, Blogger/Drive API.</li>
+  </ul>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="links"><a href="/">홈</a><a href="/career/">경력</a><a href="/aiblog/privacy.html">AI 블로그 개인정보처리방침</a><a href="/examstudy/privacy.html">정보처리기사 실기 프리패스 개인정보처리방침</a><a href="mailto:kib3388@naver.com">kib3388@naver.com</a></div>
+  © <span data-year>2026</span> 강일빈. 이 사이트의 앱과 프로젝트는 모두 개인 사이드 프로젝트입니다.
+</div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>

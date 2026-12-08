@@ -1,0 +1,91 @@
+/* 공통 디자인 토큰 + 사이트 공통 헤더/푸터. 모든 페이지가 불러옵니다.
+   프로젝트별 색은 <body class="theme-xxx"> 로 --accent 만 바꿉니다. */
+:root {
+  /* 자연 톤: 크림 배경 + 세이지 그린. 순백·순흑을 피해서 눈이 편하게 */
+  --bg: #f4f1e9;
+  --surface: #fbf9f4;
+  --fg: #28302b;
+  --muted: #667068;
+  --line: #e1dccd;
+  --accent: #4d7a62;
+  --accent-ink: #ffffff;
+  --accent-soft: #e5ede3;
+  --up: #c8483f;
+  --down: #3a6fb5;
+  --warn: #a8741f;
+  --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 16px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151a17; --surface: #1c231f; --fg: #e6e9e1; --muted: #9aa59b; --line: #2b352f;
+    --accent: #8fbf9f; --accent-ink: #14201a; --accent-soft: #233029;
+    --up: #ff7d72; --down: #7fb0f0; --warn: #e0b45f;
+    color-scheme: dark;
+  }
+}
+/* 프로젝트별 포인트 색: 모두 흙·풀·하늘 계열의 차분한 색 */
+body.theme-clay { --accent: #ad6a4d; --accent-soft: #f3e4da; }
+body.theme-indigo { --accent: #52709f; --accent-soft: #e1e8f2; }
+body.theme-teal { --accent: #2f8579; --accent-soft: #dcefe9; }
+@media (prefers-color-scheme: dark) {
+  body.theme-clay { --accent: #e0a283; --accent-soft: #35261f; }
+  body.theme-indigo { --accent: #9db8e3; --accent-soft: #212b3c; }
+  body.theme-teal { --accent: #6fcfc0; --accent-soft: #1a3430; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.75;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+img { max-width: 100%; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.wrap.narrow { max-width: 780px; }
+
+/* 사이트 헤더 */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 58px; }
+.site-brand { font-weight: 700; font-size: 17px; letter-spacing: -.01em; color: var(--fg); text-decoration: none; display: flex; align-items: baseline; gap: 8px; }
+.site-brand small { font-family: var(--font-mono); font-weight: 400; font-size: 12px; color: var(--muted); }
+.site-nav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.site-nav a { font-size: 14px; color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; }
+.site-nav a:hover { color: var(--fg); background: var(--accent-soft); }
+.site-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+
+/* 앱 페이지 하위 메뉴 */
+.subnav { border-bottom: 1px solid var(--line); background: var(--surface); }
+.subnav .wrap { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; min-height: 46px; font-size: 14px; }
+.subnav b { color: var(--accent); margin-right: 6px; }
+.subnav a { color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.subnav a:hover { color: var(--fg); }
+.subnav a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+
+/* 사이트 푸터 */
+.site-footer { margin-top: 72px; border-top: 1px solid var(--line); padding: 28px 0 56px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+.site-footer .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 10px; }
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--accent); }
+
+@media (max-width: 600px) {
+  .site-header .wrap { height: auto; padding-block: 10px; flex-wrap: wrap; }
+  .site-nav { justify-content: flex-start; margin-left: -10px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
