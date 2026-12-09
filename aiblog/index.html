@@ -21,29 +21,24 @@
 <div class="subnav"><div class="wrap">
   <b>AI 블로그</b><a href="/aiblog/" aria-current="page">소개</a><a href="/aiblog/privacy.html">개인정보처리방침</a>
 </div></div>
-<main class="wrap narrow">
-<section class="hero" style="border-top:0">
-  <div class="proj-top" style="margin-bottom:18px"><img src="/aiblog/img/icon.png" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:14px"><span class="badge">Android 앱 · Google Play · 사이드 프로젝트</span></div>
-  <h1>사진만 올리면<br>블로그 후기 글이 완성됩니다</h1>
-  <p class="lede">다녀온 맛집·카페의 사진과 별점, 짧은 메모만 남기세요. 글쓰기는 AI(Google Gemini)가 대신하고, 완성된 글은 내 Google Blogger 블로그에 바로 발행할 수 있습니다.</p>
-  <div class="actions" style="margin-top:24px"><a class="btn" href="https://play.google.com/store/apps/details?id=com.aibloger.app">Google Play에서 보기</a><a class="btn ghost" href="privacy.html">개인정보처리방침</a></div>
-</section>
-
-<section id="screens">
-  <h2>앱 화면</h2>
-  <div class="shot-row">
-    <img src="/aiblog/img/shot-01-home.webp" alt="홈 화면: 최근 작성한 글과 발행 상태" width="540" height="960" loading="lazy">
-    <img src="/aiblog/img/shot-02-photos.webp" alt="사진 선택 화면" width="540" height="960" loading="lazy">
-    <img src="/aiblog/img/shot-03-place-rating.webp" alt="장소 검색과 별점 입력 화면" width="540" height="960" loading="lazy">
-    <img src="/aiblog/img/shot-04-style-tags.webp" alt="말투 스타일과 태그 선택 화면" width="540" height="960" loading="lazy">
-    <img src="/aiblog/img/shot-05-preview.webp" alt="AI가 만든 글 미리보기 화면" width="540" height="960" loading="lazy">
-    <img src="/aiblog/img/shot-06-history.webp" alt="작성 기록 화면" width="540" height="960" loading="lazy">
-    <img src="/aiblog/img/shot-07-writing-style.webp" alt="내 말투 스타일 만들기 화면" width="540" height="960" loading="lazy">
+<main class="wrap">
+<section class="hero" style="border-top:0"><div class="wrap" style="padding:0">
+  <div class="hero-grid">
+    <div>
+      <div class="proj-top" style="margin-bottom:18px"><img src="/aiblog/img/icon.png" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:14px"><span class="badge">Android 앱 · Google Play · 사이드 프로젝트</span></div>
+      <h1>사진만 올리면<br><em>블로그 후기 글이 완성됩니다</em></h1>
+      <p class="lede">다녀온 맛집·카페의 사진과 별점, 짧은 메모만 남기세요. 글쓰기는 AI(Google Gemini)가 대신하고, 완성된 글은 내 Google Blogger 블로그에 바로 발행할 수 있습니다.</p>
+      <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.aibloger.app">Google Play에서 보기</a><a class="btn ghost" href="privacy.html">개인정보처리방침</a></div>
+    </div>
+    <div class="ph-row" style="grid-template-columns:1fr 1fr">
+      <div class="phone"><img src="img/shot-01-home.webp" alt="홈 화면: 최근 작성한 글과 발행 상태"></div>
+      <div class="phone" style="margin-top:36px"><img src="img/shot-05-preview.webp" alt="AI가 만든 글 미리보기 화면"></div>
+    </div>
   </div>
-</section>
+</div></section>
 
 <section id="features">
-  <h2>주요 기능</h2>
+  <div class="sec-head"><p class="eyebrow">Features</p><h2>주요 기능</h2></div>
   <div class="grid">
     <div class="card"><h3>사진·별점 기반 글 생성</h3><p>사진(최대 10장), 장소명, 별점, 한줄평, 특이사항으로 후기 글 초안을 만듭니다. 별점에 따라 글의 평가 톤이 달라집니다.</p></div>
     <div class="card"><h3>말투(스타일) 선택</h3><p>친근한 말투, 전문 리뷰어, 솔직 후기, 경쾌한 블로거 등 기본 스타일을 고르거나 내 스타일을 직접 만들 수 있습니다.</p></div>
@@ -54,8 +49,18 @@
   </div>
 </section>
 
+<section id="screens">
+  <div class="sec-head"><p class="eyebrow">Screens</p><h2>화면</h2></div>
+  <div class="ph-row">
+    <div class="phone"><img src="img/shot-02-photos.webp" alt="사진 선택" loading="lazy"></div>
+    <div class="phone"><img src="img/shot-03-place-rating.webp" alt="장소 검색과 별점" loading="lazy"></div>
+    <div class="phone"><img src="img/shot-04-style-tags.webp" alt="말투 스타일과 태그" loading="lazy"></div>
+    <div class="phone"><img src="img/shot-06-history.webp" alt="작성 기록" loading="lazy"></div>
+  </div>
+</section>
+
 <section id="how">
-  <h2>사용 방법</h2>
+  <div class="sec-head"><p class="eyebrow">How it works</p><h2>사용 방법</h2></div>
   <ol class="steps">
     <li><b>Google 계정으로 로그인</b>하고 글을 올릴 Blogger 블로그를 선택합니다.</li>
     <li>AI 글 생성에 쓸 <b>내 Gemini API 키</b>를 등록합니다. (앱 안에서 발급 방법을 안내합니다.)</li>
@@ -66,7 +71,7 @@
 </section>
 
 <section id="faq" class="faq">
-  <h2>자주 묻는 질문</h2>
+  <div class="sec-head"><p class="eyebrow">FAQ</p><h2>자주 묻는 질문</h2></div>
   <h3>Gemini API 키는 꼭 필요한가요?</h3>
   <p>네. 글 생성은 사용자가 발급한 본인의 Gemini API 키로 Google Gemini에 직접 요청합니다. 키는 Google AI Studio에서 발급할 수 있고, 기기의 보안 저장소에만 저장됩니다. Gemini 이용 한도와 요금은 Google의 정책을 따릅니다.</p>
   <h3>왜 Google 계정 권한을 요청하나요?</h3>
@@ -82,7 +87,7 @@
 </section>
 
 <section>
-  <h2>문의</h2>
+  <div class="sec-head"><h2>문의</h2></div>
   <p>문의와 개인정보 관련 요청은 <a href="mailto:kib3388@naver.com">kib3388@naver.com</a>으로 보내 주세요.</p>
   <p class="lang">AI 블로그 is an Android app that turns your photos, star ratings and notes into a restaurant/cafe review post with Google Gemini, and publishes it to your own Google Blogger blog. It has no backend server and requires your own Gemini API key. See the <a href="privacy.html#en">Privacy Policy (English)</a>.</p>
 </section>
