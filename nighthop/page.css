@@ -6,3 +6,36 @@
 .ph-row figcaption { font-size: .86rem; color: var(--muted); text-align: center; }
 @media (max-width: 860px) { .ph-row.five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .ph-row.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 아키텍처 계층도 */
+.arch { display: grid; }
+.layer, .link { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; }
+.layer-label { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 14px; }
+.nodes { display: flex; flex-wrap: wrap; gap: 10px; }
+.node { flex: 1 1 200px; display: grid; gap: 4px; align-content: start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.node b { font-size: .95rem; }
+.node span { font-size: .82rem; color: var(--muted); line-height: 1.5; }
+.node.core { border-color: var(--accent); background: var(--accent-soft); }
+.link > div:last-child { border-left: 2px solid var(--line); margin-left: 24px; padding: 8px 0 8px 16px; font-family: var(--font-mono); font-size: .76rem; color: var(--muted); }
+.arch-note { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.arch-note div { border-top: 2px solid var(--line); padding-top: 12px; font-size: .92rem; }
+.arch-note b { display: block; margin-bottom: 4px; }
+@media (max-width: 860px) {
+  .arch-note { grid-template-columns: 1fr; }
+  .layer, .link { grid-template-columns: 1fr; gap: 6px; }
+  .link > div:first-child { display: none; }
+  .layer-label { padding-top: 0; }
+}
+
+/* 빌드·배포 단계 */
+.pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.pipe { padding: 16px 18px; display: grid; gap: 6px; align-content: start; border-right: 1px solid var(--line); }
+.pipe:last-child { border-right: 0; }
+.pipe .tag { font-size: .78rem; font-weight: 600; color: var(--accent); }
+.pipe p { font-size: .86rem; color: var(--muted); line-height: 1.55; }
+.pipe .cmd { font-size: .76rem; padding: 6px 8px; overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .pipeline { grid-template-columns: 1fr; }
+  .pipe { border-right: 0; border-bottom: 1px solid var(--line); }
+  .pipe:last-child { border-bottom: 0; }
+}

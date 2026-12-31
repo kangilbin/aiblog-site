@@ -72,15 +72,56 @@
 </section>
 
 <section id="architecture">
-  <div class="sec-head"><p class="eyebrow">Architecture</p><h2>구성</h2></div>
-  <div class="table-wrap"><table>
-    <tr><th>영역</th><th>사용 기술</th><th>맡는 일</th></tr>
-    <tr><td>모바일 앱</td><td>React Native · Expo · TypeScript · 네이버 지도 SDK</td><td>장소 검색, 경로·지도 표시, 카운트다운, 기기 저장</td></tr>
-    <tr><td>API 서버</td><td>Python · FastAPI · SQLAlchemy</td><td>경로 탐색, 요금 추정, 도착 정보 중계</td></tr>
-    <tr><td>데이터</td><td>MariaDB · 공공 교통 데이터</td><td>노선·정류장·환승 거점, 월 1회 자동 갱신</td></tr>
-    <tr><td>외부 API</td><td>서울·경기 버스 도착, 네이버 길찾기·지역 검색·Geocoding</td><td>실시간 도착, 도로 거리, 장소 좌표</td></tr>
-    <tr><td>배포</td><td>Docker Compose · Jenkins</td><td>이미지 빌드, API와 갱신 작업 실행</td></tr>
-  </table></div>
+  <div class="sec-head"><p class="eyebrow">Architecture</p><h2>앱 → Tailscale → Docker 서버</h2><p class="muted">경로 탐색과 외부 API 호출은 모두 서버가 맡고, 앱은 검색과 화면 표시를 담당합니다. 외부 API 비밀키는 서버에만 둡니다.</p></div>
+  <div class="arch" role="group" aria-label="모바일 앱에서 Tailscale Funnel, Docker Compose의 FastAPI 서버, MariaDB와 외부 API로 이어지는 계층 구조">
+    <div class="layer">
+      <div class="layer-label">Client</div>
+      <div class="nodes">
+        <div class="node core"><b>심야환승 앱</b><span>React Native · Expo · TypeScript</span></div>
+        <div class="node"><b>네이버 지도 SDK</b><span>지도와 경로 선 표시</span></div>
+        <div class="node"><b>기기 저장소</b><span>최근 검색, 저장한 장소</span></div>
+      </div>
+    </div>
+    <div class="link"><div></div><div>HTTPS · REST API</div></div>
+    <div class="layer">
+      <div class="layer-label">Edge</div>
+      <div class="nodes">
+        <div class="node"><b>Tailscale Funnel</b><span>공개 HTTPS 진입점. TLS 인증서를 자동으로 받고, 공유기 포트를 열지 않음</span></div>
+      </div>
+    </div>
+    <div class="link"><div></div><div>서버 내부 127.0.0.1 → uvicorn :8000</div></div>
+    <div class="layer">
+      <div class="layer-label">Docker Compose</div>
+      <div class="nodes">
+        <div class="node core"><b>api 컨테이너</b><span>FastAPI · 경로 탐색, 장소 검색, 도착 정보. 헬스체크와 자동 재시작</span></div>
+        <div class="node core"><b>scheduler 컨테이너</b><span>매월 버스·지하철 데이터를 갱신하고 api에 재로드 요청</span></div>
+      </div>
+    </div>
+    <div class="link"><div></div><div>Docker 네트워크 · 비동기 SQLAlchemy · httpx</div></div>
+    <div class="layer">
+      <div class="layer-label">Data · External</div>
+      <div class="nodes">
+        <div class="node"><b>MariaDB 컨테이너</b><span>노선, 정류장, 환승 거점</span></div>
+        <div class="node"><b>서울·경기 버스 API</b><span>실시간 도착</span></div>
+        <div class="node"><b>네이버 API</b><span>길찾기, 지역 검색, Geocoding</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="arch-note">
+    <div><b>설정</b>API 비밀키와 DB 접속 주소는 서버의 .env 파일에만 두고 저장소에는 넣지 않습니다.</div>
+    <div><b>보안</b>API 포트는 기본 설정에서 서버 내부(127.0.0.1)에만 엽니다. 데이터 재로드 같은 관리 기능은 토큰이 있어야 동작합니다.</div>
+    <div><b>운영</b>DB 연결까지 확인하는 헬스체크를 두고, 로그는 10MB 파일 3개로 순환합니다. 데이터 갱신 전에는 백업을 만듭니다.</div>
+  </div>
+</section>
+
+<section id="deploy">
+  <div class="sec-head"><p class="eyebrow">CI / CD</p><h2>Jenkins로 이미지 빌드와 배포</h2><p class="muted">오토스윙과 같은 방식으로, Jenkins가 Docker 이미지를 만들고 Docker Compose로 서버에 반영합니다.</p></div>
+  <div class="pipeline">
+    <div class="pipe"><span class="tag">빌드</span><b>Jenkins</b><p>저장소를 받아 night-hop 이미지를 빌드하고 빌드 번호로 태그를 남깁니다.</p></div>
+    <div class="pipe"><span class="tag">이미지</span><b>Dockerfile</b><p>python:3.13-slim 위에 의존성과 서버 코드, 갱신 스크립트를 담습니다.</p></div>
+    <div class="pipe"><span class="tag">배포</span><b>Docker Compose</b><p>이미지가 바뀐 컨테이너만 다시 만듭니다. MariaDB는 그대로 둡니다.</p><code class="cmd">docker compose up -d</code></div>
+    <div class="pipe"><span class="tag">롤백</span><b>태그 지정</b><p>이전 빌드 번호의 이미지를 latest로 다시 지정해 되돌립니다.</p><code class="cmd">docker tag night-hop:빌드번호 night-hop:latest</code></div>
+  </div>
 </section>
 
 <section id="solving">
