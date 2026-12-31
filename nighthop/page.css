@@ -1,0 +1,8 @@
+/* 심야환승 페이지 전용: 화면 캡처 비율(720x1420)과 5장 갤러리 */
+.phone { aspect-ratio: 720 / 1420; }
+.ph-row.two { grid-template-columns: 1fr 1fr; }
+.ph-row.five { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
+.ph-row figure { margin: 0; display: grid; gap: 10px; align-content: start; }
+.ph-row figcaption { font-size: .86rem; color: var(--muted); text-align: center; }
+@media (max-width: 860px) { .ph-row.five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .ph-row.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>심야환승 개인정보처리방침 / Privacy Policy</title>
+<meta name="description" content="심야환승 앱의 개인정보처리방침">
+<meta property="og:title" content="심야환승 개인정보처리방침 / Privacy Policy">
+<meta property="og:description" content="심야환승 앱의 개인정보처리방침">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://930207.xyz/nighthop/img/shot-02-route.webp">
+<link rel="canonical" href="https://930207.xyz/nighthop/privacy.html">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/content.css">
+</head>
+<body class="theme-indigo">
+<header class="site-header"><div class="wrap">
+  <a class="site-brand" href="/">강일빈</a>
+  <nav class="site-nav"><a href="/#projects" aria-current="page">프로젝트</a><a href="/career/">경력</a><a href="https://github.com/kangilbin">GitHub</a><a href="https://cocococo.tistory.com/">블로그</a></nav>
+</div></header>
+<div class="subnav"><div class="wrap">
+  <b>심야환승</b><a href="/nighthop/">소개</a><a href="/nighthop/privacy.html" aria-current="page">개인정보처리방침</a>
+</div></div>
+<main class="wrap narrow prose">
+<h1>심야환승 개인정보처리방침</h1>
+<p class="effective">시행일: 2026년 12월 31일</p>
+<p>심야환승(이하 "앱")은 개인 개발자 강일빈이 제공합니다. <b>회원가입과 로그인이 없고, 서버의 데이터베이스에는 사용자 정보를 저장하지 않습니다.</b> 다만 경로를 찾으려면 출발·도착 위치와 검색어를 서버로 보내야 하며, 처리 내용은 다음과 같습니다.</p>
+
+<h2>1. 처리하는 정보</h2>
+<table>
+<tr><th>정보</th><th>용도</th><th>처리와 보관</th></tr>
+<tr><td>현재 위치(정확한 위치·대략적인 위치, 선택 권한)</td><td>출발지 설정, 지도에 내 위치 표시</td><td>앱을 사용하는 동안에만 확인. 출발지로 검색하면 좌표가 서버로 전송됨</td></tr>
+<tr><td>출발지·도착지의 이름과 좌표</td><td>경로와 요금 계산</td><td>개발자 서버로 전송. 데이터베이스에 저장하지 않음. 길찾기 결과는 서버 메모리에 임시 보관될 수 있음</td></tr>
+<tr><td>장소 검색어</td><td>장소 찾기</td><td>개발자 서버로 전송. 서버 접속 기록에 남음</td></tr>
+<tr><td>접속 정보(IP 주소, 요청 시각, 요청 주소)</td><td>서비스 운영, 오류 확인</td><td>서버 접속 기록. 일정 용량을 넘으면 오래된 것부터 자동 삭제</td></tr>
+<tr><td>최근 검색, 집·회사 등 저장한 장소</td><td>다시 검색하기</td><td>사용자의 기기에만 저장</td></tr>
+</table>
+<p>위치 권한을 허용하지 않아도 장소를 직접 검색해 앱을 사용할 수 있습니다. 앱은 백그라운드에서 위치를 수집하지 않으며, 이름·이메일·전화번호·연락처·사진을 요구하지 않습니다. 광고와 분석 도구는 사용하지 않습니다.</p>
+
+<h2>2. 외부 서비스로 전달되는 정보</h2>
+<table>
+<tr><th>받는 곳</th><th>전달되는 정보</th><th>목적</th></tr>
+<tr><td>네이버(길찾기, 지역 검색, Geocoding)</td><td>출발·환승·도착 좌표, 장소 검색어</td><td>도로 거리·택시 요금 계산, 장소 검색. 개발자 서버를 거쳐 전달</td></tr>
+<tr><td>OpenStreetMap Nominatim</td><td>장소 검색어</td><td>네이버 검색을 사용할 수 없는 경우의 보조 검색</td></tr>
+<tr><td>네이버 지도 SDK</td><td>기기·접속 정보, 지도에서 보는 영역 등</td><td>지도 표시</td></tr>
+<tr><td>서울시·경기도 버스 정보 API</td><td>정류장·노선 식별자</td><td>실시간 도착 조회(사용자를 식별하는 정보 없음)</td></tr>
+<tr><td>카카오 T (택시 호출 버튼을 누른 경우)</td><td>택시 승차 지점과 도착지의 좌표·이름</td><td>택시 호출 화면 열기</td></tr>
+<tr><td>Tailscale (통신 중계)</td><td>접속 IP 주소 등 통신 정보</td><td>앱과 서버 연결</td></tr>
+</table>
+<p>각 서비스가 처리하는 정보는 해당 서비스의 개인정보처리방침을 따릅니다(<a href="https://policy.naver.com/policy/privacy.html">네이버</a>, <a href="https://www.kakaomobility.com">카카오모빌리티</a>, <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap</a>, <a href="https://tailscale.com/privacy-policy">Tailscale</a>). 개발자는 사용자 정보를 판매하지 않으며 위 목적 외에 이용하지 않습니다.</p>
+
+<h2>3. 전송 보안</h2>
+<p>앱과 서버 사이의 통신은 HTTPS로 암호화합니다.</p>
+
+<h2>4. 보관과 삭제</h2>
+<ul>
+<li>기기에 저장한 최근 검색과 장소는 앱을 삭제하거나 Android 설정에서 앱 데이터를 지우면 삭제됩니다. Android 백업을 켠 경우 Google 계정 백업에 포함될 수 있습니다.</li>
+<li>서버 접속 기록은 정해진 용량 안에서 순환 보관합니다. 삭제를 원하시면 아래 연락처로 요청해 주세요.</li>
+<li>위치 권한은 Android 설정의 앱 권한에서 언제든 끌 수 있습니다.</li>
+</ul>
+
+<h2>5. 아동</h2>
+<p>앱은 만 14세 미만 아동을 주요 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+
+<h2>6. 방침 변경</h2>
+<p>방침이 바뀌면 이 페이지에 게시하고 시행일을 갱신합니다.</p>
+
+<h2>7. 문의</h2>
+<p>개인정보 관련 문의와 열람·삭제 요청은 개발자 강일빈 <a href="mailto:kib3388@naver.com">kib3388@naver.com</a>으로 보내 주세요.</p>
+
+<hr>
+<h1 id="en">심야환승 (Night Transfer) Privacy Policy</h1>
+<p class="effective">Effective: December 31, 2026</p>
+<p>The app is provided by an individual developer. <b>There are no user accounts, and no user information is stored in the server database.</b> To find routes, your locations and search terms are sent to the developer's server.</p>
+<h2>1. Information processed</h2>
+<table>
+<tr><th>Information</th><th>Purpose</th><th>Handling</th></tr>
+<tr><td>Current location (precise or approximate, optional)</td><td>Setting the origin, showing you on the map</td><td>Read only while the app is in use; sent to the server when used as origin</td></tr>
+<tr><td>Origin and destination names and coordinates</td><td>Route and fare calculation</td><td>Sent to the server; not stored in a database; route results may be cached in memory</td></tr>
+<tr><td>Place search terms</td><td>Finding places</td><td>Sent to the server; recorded in server access logs</td></tr>
+<tr><td>IP address, request time and path</td><td>Operation and troubleshooting</td><td>Access logs, rotated by size</td></tr>
+<tr><td>Recent searches and saved places</td><td>Searching again</td><td>Stored on your device only</td></tr>
+</table>
+<p>The app does not collect location in the background and uses no advertising or analytics tools.</p>
+<h2>2. Third parties</h2>
+<ul>
+<li><b>NAVER</b> (directions, local search, geocoding, map SDK): coordinates, search terms, device and connection information.</li>
+<li><b>OpenStreetMap Nominatim:</b> search terms, when NAVER search is unavailable.</li>
+<li><b>Seoul and Gyeonggi bus APIs:</b> stop and route identifiers only.</li>
+<li><b>Kakao T:</b> pickup and destination, only when you tap the taxi button.</li>
+<li><b>Tailscale:</b> connection information such as IP address, to relay traffic.</li>
+</ul>
+<h2>3. Retention, deletion and contact</h2>
+<p>Traffic is encrypted with HTTPS. Data on your device is removed when you uninstall the app or clear its data (it may be included in your Android backup). To ask about or request deletion of server logs, email <a href="mailto:kib3388@naver.com">kib3388@naver.com</a>. The app is not directed to children under 14. Changes to this policy are posted on this page.</p>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="links"><a href="/">홈</a><a href="/career/">경력</a><a href="/aiblog/privacy.html">AI 블로그 개인정보처리방침</a><a href="/examstudy/privacy.html">정보처리기사 실기 프리패스 개인정보처리방침</a><a href="/nighthop/privacy.html">심야환승 개인정보처리방침</a><a href="mailto:kib3388@naver.com">kib3388@naver.com</a></div>
+  © <span data-year>2026</span> 강일빈. 이 사이트의 앱과 프로젝트는 모두 개인 사이드 프로젝트입니다.
+</div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
