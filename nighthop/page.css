@@ -39,3 +39,6 @@
   .pipe { border-right: 0; border-bottom: 1px solid var(--line); }
   .pipe:last-child { border-bottom: 0; }
 }
+
+.grid.one { grid-template-columns: 1fr; }
+.card p b { color: var(--fg); }
